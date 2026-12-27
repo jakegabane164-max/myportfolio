@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #2a1e19;
+  --color-panel: #2a1e19;
+  --color-caramel: #e3ac6c;
+  --color-slate-300: #e8d8c6;
+  --color-slate-400: #c6ae98;
+  --color-mocha: #b87750;
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-head), sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--color-ink); color: #f6ebdd; }
+section { scroll-margin-top: 5rem; }
+:focus-visible { outline: 2px solid var(--color-caramel); outline-offset: 3px; }
+h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem); font-weight: 600; margin-bottom: 2rem; }
+.wrap { max-width: 68rem; margin: auto; padding: 6rem 1.25rem; }
+.neu { background: var(--color-ink); box-shadow: 7px 7px 16px #1a120f, -7px -7px 16px #3a2a23; }
+.neu-in { background: var(--color-ink); box-shadow: inset 4px 4px 9px #1a120f, inset -4px -4px 9px #3a2a23; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .75rem 1.3rem; font-weight: 600; transition: transform .2s, box-shadow .2s; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); box-shadow: inset 4px 4px 9px rgb(0 0 0 / .4); }
+.btn-main { background: var(--color-caramel); color: #24170f; box-shadow: 6px 6px 14px #1a120f, -6px -6px 14px #3a2a23; }
+.field { width: 100%; margin-top: .5rem; border-radius: .9rem; background: var(--color-ink); box-shadow: inset 4px 4px 9px #1a120f, inset -4px -4px 9px #3a2a23; border: 1px solid #5c463a; padding: .75rem 1rem; transition: border-color .2s; }
+.field:focus { border-color: var(--color-caramel); }
+.orb { position: absolute; width: 22rem; height: 22rem; border-radius: 50%; filter: blur(110px); opacity: .18; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(5rem, 3rem); } }
+dialog::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(4px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .orb { animation: none; } }
+
+/* Phones */
+@media (max-width: 639px) {
+  html { font-size: 15px; }
+  .wrap { padding: 4rem 1rem; }
+  h2 { font-size: clamp(1.6rem, 8vw, 2rem); margin-bottom: 1.25rem; }
+  .btn { padding: .65rem 1rem; }
+}
+
+/* 3D and tech effects */
+.name { display: inline-block; background: linear-gradient(100deg, var(--color-caramel) 20%, #fff4e6 40%, var(--color-mocha) 60%, var(--color-caramel) 80%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 14px rgb(227 172 108 / .35)); animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: -250% 0; } }
+.portrait { background: radial-gradient(circle at 50% 35%, #f3ddc3, #b87750 75%); }
+.ring3d { position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgb(227 172 108 / .55); pointer-events: none; animation: orbit 9s linear infinite; }
+.ring3d::after { content: ""; position: absolute; top: -6px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--color-caramel); box-shadow: 0 0 12px var(--color-caramel); }
+.ring3d-b { animation-direction: reverse; animation-duration: 13s; --tilt: -35deg; }
+@keyframes orbit { from { transform: rotateY(var(--tilt, 35deg)) rotateX(68deg) rotateZ(0); } to { transform: rotateY(var(--tilt, 35deg)) rotateX(68deg) rotateZ(360deg); } }
+.chip { position: absolute; padding: .65rem; border-radius: .8rem; animation: chip 8s ease-in-out infinite; }
+@keyframes chip { 50% { transform: perspective(500px) translateY(-1.5rem) rotateY(180deg); } }
+@media (max-width: 639px) { .chip { opacity: .5; transform: scale(.8); } }
+@media (prefers-reduced-motion: reduce) { .name, .ring3d, .chip { animation: none; } .ring3d { display: none; } }
